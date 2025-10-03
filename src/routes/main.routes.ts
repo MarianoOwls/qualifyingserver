@@ -1,0 +1,22 @@
+import { Router } from "express";
+import UserRoutes from "./user.routes";
+import TaskRoutes from "./task.routes";
+import SettingRoutes from "./setting.routes";
+import LoginAdmin from "../admin/LoginAdmin";
+import CollaborationRoutes from "./collaboration.routes";
+import TaskRequestRoutes from "./task.request.routes";
+import MiningRoutes from "./mining.routes";
+import StakeRoutes from "./stake.routes";
+import QualificationRoutes from "./qualification.routes";
+
+const MainRoutes = Router();
+MainRoutes.use('/user', UserRoutes);
+MainRoutes.use('/task', TaskRoutes);
+MainRoutes.use('/setting', SettingRoutes);
+MainRoutes.use('/collaboration', CollaborationRoutes);
+MainRoutes.post('/login', LoginAdmin);
+MainRoutes.use("/task-request", TaskRequestRoutes);
+MainRoutes.use("/mining", MiningRoutes);
+MainRoutes.use("/stake", StakeRoutes);
+MainRoutes.use("/qualification", QualificationRoutes);
+export default MainRoutes;

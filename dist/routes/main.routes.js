@@ -1,0 +1,26 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const user_routes_1 = __importDefault(require("./user.routes"));
+const task_routes_1 = __importDefault(require("./task.routes"));
+const setting_routes_1 = __importDefault(require("./setting.routes"));
+const LoginAdmin_1 = __importDefault(require("../admin/LoginAdmin"));
+const collaboration_routes_1 = __importDefault(require("./collaboration.routes"));
+const task_request_routes_1 = __importDefault(require("./task.request.routes"));
+const mining_routes_1 = __importDefault(require("./mining.routes"));
+const stake_routes_1 = __importDefault(require("./stake.routes"));
+const qualification_routes_1 = __importDefault(require("./qualification.routes"));
+const MainRoutes = (0, express_1.Router)();
+MainRoutes.use('/user', user_routes_1.default);
+MainRoutes.use('/task', task_routes_1.default);
+MainRoutes.use('/setting', setting_routes_1.default);
+MainRoutes.use('/collaboration', collaboration_routes_1.default);
+MainRoutes.post('/login', LoginAdmin_1.default);
+MainRoutes.use("/task-request", task_request_routes_1.default);
+MainRoutes.use("/mining", mining_routes_1.default);
+MainRoutes.use("/stake", stake_routes_1.default);
+MainRoutes.use("/qualification", qualification_routes_1.default);
+exports.default = MainRoutes;

@@ -1,0 +1,21 @@
+import { Router } from "express";
+import Login from "../users/Login";
+import DecodeAuth from "../utils/DecodeAuth";
+import GetMe, { Friends } from "../users/GetMe";
+import ConvertToAOldUser from "../users/ConvertToAOldUser";
+import Leaderboards from "../users/Leaderboards";
+import GetUserForAdmin from "../users/GetUserForAdmin";
+import AuthenticationAdmin from "../utils/AuthenticationAdmin";
+import Tracking from "../point tracking/Tracking";
+import GetWalletAdmin from "../users/GetWalletAdmin";
+
+const UserRoutes = Router();
+UserRoutes.post('/login', Login);
+UserRoutes.get('/me', DecodeAuth, GetMe);
+UserRoutes.get('/leaderboard', DecodeAuth, Leaderboards);
+UserRoutes.patch('/mark-as-old', DecodeAuth, ConvertToAOldUser);
+UserRoutes.get('/latest', AuthenticationAdmin, GetUserForAdmin);
+UserRoutes.get('/wallet', AuthenticationAdmin, GetWalletAdmin);
+UserRoutes.get('/tracking', DecodeAuth, Tracking);
+UserRoutes.get('/frens', DecodeAuth, Friends);
+export default UserRoutes;
